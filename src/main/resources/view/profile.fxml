@@ -38,4 +38,6 @@
 
     <Button text="Сохранить изменения" onAction="#handleSave"/>
 
+    <Button text="Назад в меню" onAction="#goBack"/>
+
 </VBox>

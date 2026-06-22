@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.CallController"
+      spacing="10"
+      prefWidth="750"
+      prefHeight="600">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Звонки" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+    <GridPane hgap="10" vgap="8">
+        <ComboBox fx:id="callerComboBox" promptText="Звонящий" GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="160"/>
+        <ComboBox fx:id="receiverComboBox" promptText="Принимающий" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="160"/>
+        <DatePicker fx:id="datePicker" promptText="Дата" GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="130"/>
+
+        <TextField fx:id="startTimeField" promptText="Время начала (ЧЧ:ММ)" GridPane.columnIndex="0" GridPane.rowIndex="1" prefWidth="160"/>
+        <TextField fx:id="durationField" promptText="Длительность (мин)" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="160"/>
+        <ComboBox fx:id="timeOfDayComboBox" promptText="Время суток" GridPane.columnIndex="2" GridPane.rowIndex="1" prefWidth="130"/>
+
+        <Button text="Добавить звонок" onAction="#handleAdd" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <TableView fx:id="callTable" prefHeight="350">
+        <columns>
+            <TableColumn fx:id="callerColumn" text="Звонящий" prefWidth="140"/>
+            <TableColumn fx:id="receiverColumn" text="Принимающий" prefWidth="140"/>
+            <TableColumn fx:id="dateColumn" text="Дата" prefWidth="90"/>
+            <TableColumn fx:id="startTimeColumn" text="Время" prefWidth="70"/>
+            <TableColumn fx:id="durationColumn" text="Мин." prefWidth="50"/>
+            <TableColumn fx:id="timeOfDayColumn" text="Суток" prefWidth="60"/>
+            <TableColumn fx:id="priceColumn" text="Стоимость" prefWidth="80"/>
+            <TableColumn fx:id="actionColumn" text="Действие" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <Button fx:id="addButton" text="Добавить звонок" onAction="#handleAdd" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+    <Button text="Назад в меню" onAction="#goBack"/>
+</VBox>

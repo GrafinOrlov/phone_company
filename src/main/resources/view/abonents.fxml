@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.AbonentController"
+      spacing="10"
+      prefWidth="700"
+      prefHeight="550">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Абоненты" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+    <GridPane hgap="10" vgap="8">
+        <TextField fx:id="orgNameField" promptText="Название организации" GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="180"/>
+        <TextField fx:id="phoneField" promptText="Телефонная точка" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="140"/>
+        <TextField fx:id="innField" promptText="ИНН (10 цифр)" GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="120"/>
+        <TextField fx:id="accountField" promptText="Расчётный счёт (20 цифр)" GridPane.columnIndex="0" GridPane.rowIndex="1" prefWidth="180"/>
+        <ComboBox fx:id="cityComboBox" promptText="Город" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="140"/>
+        <Button text="Добавить" onAction="#handleAdd" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+    </GridPane>
+
+    <TableView fx:id="abonentTable" prefHeight="350">
+        <columns>
+            <TableColumn fx:id="orgNameColumn" text="Организация" prefWidth="160"/>
+            <TableColumn fx:id="phoneColumn" text="Тел. точка" prefWidth="120"/>
+            <TableColumn fx:id="innColumn" text="ИНН" prefWidth="100"/>
+            <TableColumn fx:id="accountColumn" text="Счёт" prefWidth="140"/>
+            <TableColumn fx:id="cityColumn" text="Город" prefWidth="100"/>
+            <TableColumn fx:id="actionColumn" text="Действие" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+
+    <Button fx:id="addButton" text="Добавить" onAction="#handleAdd" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+    <Button text="Назад в меню" onAction="#goBack"/>
+
+</VBox>

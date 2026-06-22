@@ -14,6 +14,11 @@ import util.SessionManager;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class ProfileController implements Initializable {
 
@@ -111,6 +116,18 @@ public class ProfileController implements Initializable {
 
         } catch (SQLException e) {
             showError("Ошибка подключения к базе данных");
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void goBack() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/view/main_menu.fxml"));
+            Stage stage = (Stage) fioField.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Главное меню");
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

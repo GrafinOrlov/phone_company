@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.CityController"
+      spacing="10"
+      prefWidth="500"
+      prefHeight="450">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Города" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label fx:id="messageLabel" wrapText="true"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="nameField" promptText="Название города" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="addButton" text="Добавить" onAction="#handleAdd"/>
+    </HBox>
+
+    <TableView fx:id="cityTable" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="nameColumn" text="Название" prefWidth="200"/>
+            <TableColumn fx:id="actionColumn" text="Действие" prefWidth="180"/>
+        </columns>
+    </TableView>
+
+    <Button text="Назад в меню" onAction="#goBack"/>
+
+</VBox>

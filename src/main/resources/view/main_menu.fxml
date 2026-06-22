@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.MainMenuController"
+      alignment="CENTER"
+      spacing="12"
+      prefWidth="360"
+      prefHeight="440">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label fx:id="welcomeLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <Button text="Абоненты" prefWidth="220" onAction="#openAbonents"/>
+    <Button text="Звонки" prefWidth="220" onAction="#openCalls"/>
+    <Button text="Города" prefWidth="220" onAction="#openCities"/>
+    <Button text="Тарифы" prefWidth="220" onAction="#openTariffs"/>
+    <Button text="Мой профиль" prefWidth="220" onAction="#openProfile"/>
+    <Button fx:id="userManagementButton" text="Управление пользователями" prefWidth="220" onAction="#openUserManagement"/>
+
+    <Button text="Выйти из аккаунта" prefWidth="220" onAction="#handleLogout" style="-fx-text-fill: red;"/>
+
+</VBox>

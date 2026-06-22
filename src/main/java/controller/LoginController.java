@@ -55,11 +55,22 @@ public class LoginController {
 
             SessionManager.setCurrentUser(user);
             errorLabel.setText("");
+
+    // переход на главное меню
+            Parent root = FXMLLoader.load(getClass().getResource("/view/main_menu.fxml"));
+            Stage stage = (Stage) loginField.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Главное меню");
+
+            SessionManager.setCurrentUser(user);
+            errorLabel.setText("");
             // тут дальше будет переход на главный экран приложения
 
         } catch (SQLException e) {
             errorLabel.setText("Ошибка подключения к базе данных");
             e.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
